@@ -5,7 +5,7 @@ var CONTACT_EMAIL = "grantwriterga@gmail.com";
 
 // Paste your booking page link between the quotes, for example a Calendly link.
 // Leave the quotes empty and every consult button jumps to the contact form.
-var BOOKING_URL = "";
+var BOOKING_URL = "https://calendly.com/capitalgrants/30min";
 
 var QUIZ_QUESTIONS = [
   "Do you have a clear, written mission statement?",
@@ -31,9 +31,23 @@ var QUIZ_RESULTS = {
 };
 // ---- End of settings ----
 
-document.addEventListener("DOMContentLoaded", function () {
+// Sends an event to Google Analytics 4 or Plausible, if either is installed.
+function track(name, details) {
+  details = details || {};
+  if (typeof window.gtag === "function") window.gtag("event", name, details);
+  if (typeof window.plausible === "function") window.plausible(name, { props: details });
+}
+
+(function () {
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Track clicks on any link or button marked with data-track
+  document.querySelectorAll("[data-track]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      track(el.dataset.track, { location: el.dataset.location || "" });
+    });
+  });
 
   // Consult buttons go to the booking page once BOOKING_URL is set
   if (BOOKING_URL) {
@@ -43,19 +57,6 @@ document.addEventListener("DOMContentLoaded", function () {
       btn.rel = "noopener";
     });
   }
-
-  // Phone sticky bar: show after the first screen, hide at the contact form
-  var bar = document.getElementById("mobileBar");
-  var hero = document.querySelector(".hero");
-  var contact = document.getElementById("contact");
-  function updateBar() {
-    var pastHero = window.scrollY > hero.offsetHeight - 80;
-    var rect = contact.getBoundingClientRect();
-    var atContact = rect.top < window.innerHeight && rect.bottom > 0;
-    bar.classList.toggle("show", pastHero && !atContact);
-  }
-  window.addEventListener("scroll", updateBar, { passive: true });
-  updateBar();
 
   // Highlight the current section in the desktop menu
   var nav = document.querySelector(".main-nav");
@@ -89,6 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("quizAdvice").textContent = r.advice;
     quiz.hidden = true;
     result.hidden = false;
+    track("readiness_complete", { score: score });
   }
 
   quiz.querySelectorAll("[data-answer]").forEach(function (btn) {
@@ -148,6 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "Funding goal: " + d.get("goal") + "\n" +
       "Next deadline: " + (d.get("deadline") || "Not known") + "\n\n" +
       d.get("message");
+    track("form_submit", { form: "consult_note" });
     window.location.href = "mailto:" + CONTACT_EMAIL +
       "?subject=" + encodeURIComponent("Consult request from " + d.get("org")) +
       "&body=" + encodeURIComponent(body);
@@ -166,9 +169,10 @@ document.addEventListener("DOMContentLoaded", function () {
       msg.textContent = "Please enter a valid email address.";
       return;
     }
+    track("signup_submit", { form: "newsletter" });
     window.location.href = "mailto:" + CONTACT_EMAIL +
       "?subject=" + encodeURIComponent("Add me to the monthly grant tips") +
       "&body=" + encodeURIComponent("Please add " + email + " to the monthly grant tips email.");
     msg.textContent = "Thank you. Press send in your email program to finish.";
   });
-});
+})();

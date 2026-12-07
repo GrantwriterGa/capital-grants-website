@@ -3,275 +3,391 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Capital Grants | Grant Writing for Nonprofits and Small Businesses</title>
-  <meta name="description" content="David Bruce writes grants for nonprofits and small businesses. 12+ years. $2M+ raised for clients. Book a free 20-minute consult.">
+  <title>Grant Writer for Nonprofits and Small Businesses | Capital Grants</title>
+  <meta name="description" content="David Bruce is a grant writer for nonprofits and small businesses. 12+ years. $2M+ raised for clients. $150 per hour, no commission. Book a free 30-minute consult.">
   <link rel="canonical" href="https://capitalgrants.net/">
+  <meta name="theme-color" content="#14284b">
 
-  <!-- Preview text for LinkedIn and other social sites -->
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Link preview for LinkedIn, Facebook, and X -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Capital Grants">
   <meta property="og:url" content="https://capitalgrants.net/">
-  <meta property="og:title" content="Capital Grants | Grant Writing for Nonprofits and Small Businesses">
-  <meta property="og:description" content="12+ years. $2M+ raised for clients. Book a free 20-minute consult with David Bruce.">
+  <meta property="og:title" content="Grant Writer for Nonprofits and Small Businesses | Capital Grants">
+  <meta property="og:description" content="12+ years. $2M+ raised for clients. Book a free 30-minute consult with David Bruce.">
+  <meta property="og:image" content="https://capitalgrants.net/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Capital Grants. Grant writing for nonprofits and small businesses. David Bruce.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grant Writer for Nonprofits and Small Businesses | Capital Grants">
+  <meta name="twitter:description" content="12+ years. $2M+ raised for clients. Book a free 30-minute consult with David Bruce.">
+  <meta name="twitter:image" content="https://capitalgrants.net/og-image.jpg">
+
+  <!-- Search engine business details -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Capital Grants",
+    "url": "https://capitalgrants.net/",
+    "logo": "https://capitalgrants.net/apple-touch-icon.png",
+    "image": "https://capitalgrants.net/david-bruce.jpg",
+    "description": "Grant writing, grant research, and sponsorship packages for nonprofits and small businesses.",
+    "telephone": "+1-678-522-4785",
+    "email": "grantwriterga@gmail.com",
+    "priceRange": "$150 per hour",
+    "founder": { "@type": "Person", "name": "David Bruce", "jobTitle": "Grant Writer" },
+    "knowsAbout": ["Grant writing", "Grant research", "Nonprofit funding", "Small business grants", "Sponsorship proposals"]
+  }
+  </script>
+
+  <!-- ANALYTICS: paste your Google Analytics 4 or Plausible code here. See README.txt. -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============ HEADER ============ -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container nav-wrap">
-      <a href="#top" class="logo" aria-label="Capital Grants home"><span class="logo-mark">CG</span> Capital Grants</a>
+      <a href="#main" class="logo"><span class="logo-mark" aria-hidden="true">CG</span> Capital Grants</a>
       <nav class="main-nav" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
-        <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#contact" class="btn btn-small js-book">Book a Free Consult</a>
+      <a href="#contact" class="btn btn-small js-book" data-track="consult_click" data-location="header">Book a Consult</a>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <p class="eyebrow">David Bruce, Grant Writer</p>
-        <h1>Grant writing for nonprofits and small businesses.</h1>
-        <p class="lead">I find funders who fit your work, write your proposals, and manage every deadline. You keep running your organization.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-large js-book">Book a Free 20-Minute Consult</a>
-          <a href="#readiness" class="text-link">Not sure you're ready? Take the 60-second readiness check.</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">David Bruce, Grant Writer</p>
+          <h1 id="hero-title">Win grant funding for your nonprofit or small business.</h1>
+          <p class="lead">I find the right funders, write your proposals, and manage every deadline for you.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-large js-book" data-track="consult_click" data-location="hero">Book a Free 30-Minute Consult</a>
+            <a href="#readiness" class="text-link" data-track="readiness_link" data-location="hero">Not sure you're ready? Take the 60-second readiness check.</a>
+          </div>
+          <ul class="proof" aria-label="Credentials">
+            <li><strong>12+ years</strong> writing grants</li>
+            <li><strong>$2M+</strong> raised for clients</li>
+            <li><strong>No commission.</strong> $150 per hour.</li>
+          </ul>
         </div>
-        <ul class="proof">
-          <li><strong>12+ years</strong> writing grants</li>
-          <li><strong>$2M+</strong> raised for clients</li>
-          <li><strong>$150/hour.</strong> No commission.</li>
-        </ul>
+        <img src="david-bruce.jpg" alt="David Bruce, grant writer" class="hero-photo" width="240" height="240" fetchpriority="high">
       </div>
     </section>
 
     <!-- ============ WHO I HELP ============ -->
-    <section class="section" id="services">
+    <section class="section" id="who" aria-labelledby="who-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Who I help</p>
-          <h2>Two kinds of clients. One clear process.</h2>
+          <h2 id="who-title">Funding help for two kinds of organizations.</h2>
         </div>
         <div class="two-col">
-          <article class="audience-card">
+          <article class="card card-accent">
             <h3>Nonprofits</h3>
-            <ul class="check-list">
-              <li>Foundation, corporate, and government grant research</li>
-              <li>Proposals, letters of inquiry, and budget narratives</li>
-              <li>Progress reports and renewals</li>
-              <li>Sponsorship packages for events and programs</li>
-            </ul>
+            <p>You run programs your community depends on. You need steady funding from foundations, companies, and government.</p>
+            <p class="fit"><strong>Best fit:</strong> 501(c)(3) organizations, or groups with a fiscal sponsor, with a program ready to fund.</p>
           </article>
-          <article class="audience-card">
+          <article class="card card-accent">
             <h3>Small Businesses</h3>
-            <ul class="check-list">
-              <li>Small business and economic development grants</li>
-              <li>Federal SBIR and STTR applications</li>
-              <li>Business narratives and impact statements</li>
-              <li>Sponsorship proposals for community projects</li>
-            </ul>
+            <p>You want to grow without new debt. Grants and sponsorships cover equipment, hiring, research, and community projects.</p>
+            <p class="fit"><strong>Best fit:</strong> registered businesses with a clear project and a budget.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section section-alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Five services. One hourly rate.</h2>
+          <p>Every service bills at $150 per hour. You get a written estimate before work begins.</p>
+        </div>
+        <div class="service-grid">
+          <article class="card">
+            <h3>Grant Readiness Review</h3>
+            <p class="for">For organizations new to grants</p>
+            <p>You learn what funders will ask for. You fix the gaps before you apply.</p>
+          </article>
+          <article class="card">
+            <h3>Funding Research and Plan</h3>
+            <p class="for">For organizations ready to apply</p>
+            <p>You get a list of matched funders, deadlines, and award ranges, ranked by fit.</p>
+          </article>
+          <article class="card">
+            <h3>Proposal Writing</h3>
+            <p class="for">For organizations with a deadline</p>
+            <p>You submit a clear, complete proposal on time, with the budget and narrative in agreement.</p>
+          </article>
+          <article class="card">
+            <h3>Reports and Renewals</h3>
+            <p class="for">For current grant recipients</p>
+            <p>You keep funders informed and put your organization in line for the next award.</p>
+          </article>
+          <article class="card">
+            <h3>Sponsorship Packages</h3>
+            <p class="for">For events, programs, and community projects</p>
+            <p>You give local companies a simple, specific way to support your work.</p>
+          </article>
+        </div>
+        <div class="center-cta">
+          <p>Not sure which service fits?</p>
+          <a href="#contact" class="btn js-book" data-track="consult_click" data-location="services">Book a Free 30-Minute Consult</a>
         </div>
       </div>
     </section>
 
     <!-- ============ PROCESS ============ -->
-    <section class="section section-alt" id="process">
+    <section class="section" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How we work together</p>
-          <h2>Three steps. No surprises.</h2>
+          <h2 id="process-title">Five steps. Clear timelines.</h2>
+          <p>You always know what comes next and what I need from you.</p>
         </div>
         <ol class="process">
           <li class="step">
-            <span class="step-num">1</span>
+            <span class="step-num" aria-hidden="true">1</span>
             <div>
-              <h3>Free 20-minute consult</h3>
-              <p>You tell me your goals and deadlines. I tell you whether grants fit your situation.</p>
+              <h3>Discovery</h3>
+              <p class="when">Week 1</p>
+              <p>A free 30-minute call. We talk about your goals, budget, and deadlines. I tell you whether grants fit.</p>
+              <p class="you"><strong>You provide:</strong> your goals and any known deadlines.</p>
             </div>
           </li>
           <li class="step">
-            <span class="step-num">2</span>
+            <span class="step-num" aria-hidden="true">2</span>
             <div>
-              <h3>Funding plan</h3>
-              <p>You get a list of matched funders, deadlines, and award amounts. You approve the plan before I write.</p>
+              <h3>Strategy</h3>
+              <p class="when">Weeks 1 to 2</p>
+              <p>I research funders and build your funding plan. You approve the plan before I write.</p>
+              <p class="you"><strong>You provide:</strong> mission statement, budget, and past results.</p>
             </div>
           </li>
           <li class="step">
-            <span class="step-num">3</span>
+            <span class="step-num" aria-hidden="true">3</span>
             <div>
-              <h3>Write, submit, and track</h3>
-              <p>I write each proposal. You review every page. I submit on time and track reports and renewals.</p>
+              <h3>Application</h3>
+              <p class="when">Weeks 2 to 5</p>
+              <p>I write the proposal and budget narrative. You review each draft.</p>
+              <p class="you"><strong>You provide:</strong> answers to my questions and feedback within 3 business days.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <h3>Submission</h3>
+              <p class="when">At least 2 days before the deadline</p>
+              <p>I submit early to avoid portal problems. You get a copy of everything.</p>
+              <p class="you"><strong>You provide:</strong> final approval and any signatures.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">5</span>
+            <div>
+              <h3>Follow-up</h3>
+              <p class="when">After the funder decides</p>
+              <p>I write progress reports and renewal requests. If a funder says no, I ask for feedback to strengthen the next round.</p>
+              <p class="you"><strong>You provide:</strong> program data and results.</p>
             </div>
           </li>
         </ol>
         <div class="center-cta">
-          <a href="#contact" class="btn js-book">Book a Free 20-Minute Consult</a>
+          <a href="#contact" class="btn js-book" data-track="consult_click" data-location="process">Start with a Free Consult</a>
         </div>
       </div>
     </section>
 
+    <!-- ============ PROOF ============ -->
+    <section class="section section-dark" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">My record so far.</h2>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-num">$2M+</span><span class="stat-label">raised for clients</span></div>
+          <div class="stat"><span class="stat-num">12+</span><span class="stat-label">years writing grants</span></div>
+          <div class="stat"><span class="stat-num">$0</span><span class="stat-label">in commission, ever</span></div>
+        </div>
+
+        <!--
+          CLIENT QUOTES: add real quotes only, with each client's permission.
+          Copy this block, fill it in, and move it out of this comment.
+
+          <div class="quote-grid">
+            <blockquote class="quote">
+              <p>"Client words here."</p>
+              <cite>Name, Title, Organization</cite>
+            </blockquote>
+          </div>
+        -->
+      </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
-        <img src="david-bruce.jpg" alt="David Bruce, grant writer" class="about-photo" width="240" height="240">
+        <img src="david-bruce.jpg" alt="David Bruce" class="about-photo" width="240" height="240" loading="lazy">
         <div>
           <p class="eyebrow">About</p>
-          <h2>Hi, I'm David Bruce.</h2>
-          <p>I have written grants for nonprofits and small businesses for more than 12 years. My clients have raised more than $2 million.</p>
-          <p>You work with me directly. No account managers. No handoffs.</p>
-          <p>I follow the Grant Professionals Association code of ethics. I never charge a percentage of your award. I never promise an award. I promise clear, complete, on-time proposals.</p>
+          <h2 id="about-title">Hi, I'm David Bruce.</h2>
+          <p>I write grants for nonprofits and small businesses. I have done this work for more than 12 years. My clients have raised more than $2 million.</p>
+          <p>You work with me from the first call to the final report. No account managers. No handoffs.</p>
+          <p>I write in plain language. Funders read stacks of proposals. Clear writing gets read.</p>
+          <p>I bill by the hour. I never take a percentage of your award.</p>
+          <a href="#contact" class="btn js-book" data-track="consult_click" data-location="about">Book a Free 30-Minute Consult</a>
         </div>
       </div>
     </section>
 
     <!-- ============ READINESS CHECK ============ -->
-    <section class="section section-alt" id="readiness">
+    <section class="section section-alt" id="readiness" aria-labelledby="readiness-title">
       <div class="container narrow">
-        <div class="section-head">
+        <div class="section-head center">
           <p class="eyebrow">Free readiness check</p>
-          <h2>Are you ready to apply for grants?</h2>
+          <h2 id="readiness-title">Are you ready to apply for grants?</h2>
           <p>Five yes or no questions. Your score in 60 seconds.</p>
         </div>
 
         <div class="quiz" id="quiz">
-          <div class="quiz-progress"><div class="quiz-bar" id="quizBar"></div></div>
-          <p class="quiz-count" id="quizCount">Question 1 of 5</p>
+          <div class="quiz-progress" aria-hidden="true"><div class="quiz-bar" id="quizBar"></div></div>
+          <p class="quiz-count" id="quizCount" aria-live="polite">Question 1 of 5</p>
           <h3 class="quiz-question" id="quizQuestion"></h3>
           <div class="quiz-actions">
-            <button class="btn" data-answer="yes">Yes</button>
-            <button class="btn btn-ghost" data-answer="no">No</button>
+            <button type="button" class="btn" data-answer="yes">Yes</button>
+            <button type="button" class="btn btn-ghost" data-answer="no">No</button>
           </div>
         </div>
 
-        <div class="quiz quiz-result" id="quizResult" hidden>
+        <div class="quiz" id="quizResult" hidden aria-live="polite">
           <p class="eyebrow">Your score</p>
           <p class="score" id="quizScore"></p>
           <h3 id="quizHeadline"></h3>
           <p id="quizAdvice"></p>
           <div class="quiz-actions">
-            <a href="#contact" class="btn js-book">Book a Free Consult</a>
-            <button class="btn btn-ghost" id="quizRestart">Start Over</button>
+            <a href="#contact" class="btn js-book" data-track="consult_click" data-location="readiness">Book a Free Consult</a>
+            <button type="button" class="btn btn-ghost" id="quizRestart">Start Over</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PRICING ============ -->
-    <section class="section" id="pricing">
-      <div class="container narrow">
-        <div class="section-head">
-          <p class="eyebrow">Pricing</p>
-          <h2>One hourly rate. No commission.</h2>
-        </div>
-        <article class="price-card">
-          <p class="price">$150<span>/hour</span></p>
-          <p class="price-note">You get a written estimate before work begins.</p>
-          <ul class="check-list">
-            <li>Grant research and funder fit checks</li>
-            <li>Proposals, letters of inquiry, and budgets</li>
-            <li>Readiness reviews and gap reports</li>
-            <li>Sponsorship packages and pitch letters</li>
-            <li>Progress reports and renewals</li>
-          </ul>
-          <a href="#contact" class="btn btn-block js-book">Book a Free 20-Minute Consult</a>
-        </article>
-      </div>
-    </section>
-
     <!-- ============ FAQ ============ -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container narrow">
-        <div class="section-head">
+        <div class="section-head center">
           <p class="eyebrow">FAQ</p>
-          <h2>Common questions.</h2>
+          <h2 id="faq-title">Questions before you call.</h2>
         </div>
         <div class="faq">
+          <details><summary>How much do you charge?</summary><p>$150 per hour. You get a written estimate before work begins. Nothing starts until you approve the estimate.</p></details>
+          <details><summary>Do you guarantee I will get the grant?</summary><p>No. Funders make every award decision. No honest grant writer guarantees an award. I guarantee clear, complete, on-time work.</p></details>
+          <details><summary>Why don't you work on commission?</summary><p>Professional grant writing ethics bar pay based on a percentage of the award. Many funders also forbid using grant money to pay a commission.</p></details>
           <details><summary>How long does a proposal take?</summary><p>Most proposals take 3 to 6 weeks. Federal grants take longer. Contact me at least 8 weeks before your deadline.</p></details>
-          <details><summary>Do you guarantee funding?</summary><p>No. Funders make the final decision. No ethical grant writer guarantees an award. I guarantee clear, complete, on-time proposals.</p></details>
-          <details><summary>Do you work on commission?</summary><p>No. The Grant Professionals Association code of ethics bars percentage-based pay. I charge $150 per hour.</p></details>
-          <details><summary>Do small businesses qualify for grants?</summary><p>Yes. States, cities, and private companies offer small business grants. Research and technology firms qualify for federal SBIR and STTR programs.</p></details>
-          <details><summary>What do you need from me?</summary><p>Your mission statement, budget, past results, and one contact who answers questions within 2 business days.</p></details>
+          <details><summary>Does my organization qualify for grants?</summary><p>Most foundation grants require 501(c)(3) status or a fiscal sponsor. Small businesses qualify for state, local, and corporate grants. Research and technology firms qualify for federal SBIR and STTR programs. I check your eligibility on the free consult.</p></details>
+          <details><summary>What happens on the free consult?</summary><p>We talk for 30 minutes about your goals, budget, and deadlines. You leave with a clear next step. No sales pressure.</p></details>
+          <details><summary>What do you need from me?</summary><p>Your mission statement, budget, past results, and one contact who answers questions within 3 business days.</p></details>
+          <details><summary>What if we are not ready to apply?</summary><p>Start with a Grant Readiness Review. You get a gap report and a plan to close each gap.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
+    <!-- ============ FINAL CALL TO ACTION ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-text">
           <p class="eyebrow">Get started</p>
-          <h2>Book your free 20-minute consult.</h2>
-          <p>Tell me about your organization. I reply within one business day.</p>
+          <h2 id="contact-title">Book your free 30-minute consult.</h2>
+          <p>Pick a time on my calendar. Or send a note and I reply within one business day.</p>
+          <a href="#contact" class="btn btn-large js-book" data-track="consult_click" data-location="contact">Pick a Time on My Calendar</a>
           <ul class="contact-list">
-            <li><strong>Email:</strong> <a href="mailto:grantwriterga@gmail.com">grantwriterga@gmail.com</a></li>
-            <li><strong>Phone:</strong> <a href="tel:+16785224785">(678) 522-4785</a></li>
+            <li><strong>Email:</strong> <a href="mailto:grantwriterga@gmail.com" data-track="email_click">grantwriterga@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+16785224785" data-track="phone_click">(678) 522-4785</a></li>
           </ul>
+          <p class="disclosure">Grant awards are never guaranteed. Funders make all award decisions.</p>
         </div>
 
-        <form class="intake" id="intakeForm" novalidate>
-          <div class="form-steps">
+        <form class="intake" id="intakeForm" novalidate aria-label="Send a note">
+          <h3 class="form-title">Or send a note</h3>
+          <div class="form-steps" aria-hidden="true">
             <span class="form-step-label active" data-step-label="1">1. About you</span>
             <span class="form-step-label" data-step-label="2">2. Your goals</span>
           </div>
 
           <fieldset class="form-step active" data-step="1">
-            <label>Your name<input type="text" name="name" autocomplete="name" required></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required></label>
-            <label>Organization name<input type="text" name="org" autocomplete="organization" required></label>
-            <label>Organization type
-              <select name="type" required>
-                <option value="">Select one</option>
-                <option>Nonprofit</option>
-                <option>Small business</option>
-                <option>Other</option>
-              </select>
-            </label>
+            <legend class="visually-hidden">Step 1 of 2: About you</legend>
+            <label for="f-name">Your name</label>
+            <input id="f-name" type="text" name="name" autocomplete="name" required>
+            <label for="f-email">Email</label>
+            <input id="f-email" type="email" name="email" autocomplete="email" required>
+            <label for="f-org">Organization name</label>
+            <input id="f-org" type="text" name="org" autocomplete="organization" required>
+            <label for="f-type">Organization type</label>
+            <select id="f-type" name="type" required>
+              <option value="">Select one</option>
+              <option>Nonprofit</option>
+              <option>Small business</option>
+              <option>Other</option>
+            </select>
             <button type="button" class="btn btn-block" id="toStep2">Next</button>
           </fieldset>
 
           <fieldset class="form-step" data-step="2">
-            <label>Funding goal
-              <select name="goal">
-                <option>Not sure yet</option>
-                <option>Under $25,000</option>
-                <option>$25,000 to $100,000</option>
-                <option>$100,000 to $500,000</option>
-                <option>Over $500,000</option>
-              </select>
-            </label>
-            <label>Next deadline (if known)<input type="date" name="deadline"></label>
-            <label>Tell me about your project<textarea name="message" rows="4"></textarea></label>
+            <legend class="visually-hidden">Step 2 of 2: Your goals</legend>
+            <label for="f-goal">Funding goal</label>
+            <select id="f-goal" name="goal">
+              <option>Not sure yet</option>
+              <option>Under $25,000</option>
+              <option>$25,000 to $100,000</option>
+              <option>$100,000 to $500,000</option>
+              <option>Over $500,000</option>
+            </select>
+            <label for="f-deadline">Next deadline (if known)</label>
+            <input id="f-deadline" type="date" name="deadline">
+            <label for="f-message">Tell me about your project</label>
+            <textarea id="f-message" name="message" rows="4"></textarea>
             <div class="form-buttons">
               <button type="button" class="btn btn-ghost" id="backStep1">Back</button>
-              <button type="submit" class="btn">Send Request</button>
+              <button type="submit" class="btn">Send Note</button>
             </div>
           </fieldset>
 
           <p class="form-error" id="formError" role="alert"></p>
           <div class="form-success" id="formSuccess" hidden>
             <h3>Thank you.</h3>
-            <p>Your email program will open with your request filled in. Press send to reach me.</p>
+            <p>Your email program will open with your note filled in. Press send to reach me.</p>
           </div>
+          <p class="form-note">I use your details only to reply to you. Read the <a href="privacy.html">privacy policy</a>.</p>
         </form>
       </div>
     </section>
 
     <!-- ============ EMAIL SIGNUP ============ -->
-    <section class="signup">
+    <section class="signup" aria-labelledby="signup-title">
       <div class="container signup-inner">
         <div>
-          <h2>Get one grant tip each month.</h2>
+          <h2 id="signup-title">Get one grant tip each month.</h2>
           <p>Funding deadlines, funder news, and proposal tips. One email a month. Unsubscribe anytime.</p>
         </div>
         <form class="signup-form" id="signupForm" novalidate>
@@ -289,15 +405,11 @@
     <div class="container footer-grid">
       <p><strong>Capital Grants</strong><br>David Bruce, Grant Writer</p>
       <p><a href="mailto:grantwriterga@gmail.com">grantwriterga@gmail.com</a><br><a href="tel:+16785224785">(678) 522-4785</a></p>
-      <p>&copy; <span id="year"></span> Capital Grants</p>
+      <p><a href="privacy.html">Privacy Policy</a><br>&copy; <span id="year">2026</span> Capital Grants</p>
     </div>
+    <p class="container footer-note">Grant awards are never guaranteed. Funders make all award decisions.</p>
   </footer>
 
-  <!-- Phone only: consult button pinned to the bottom of the screen -->
-  <div class="mobile-bar" id="mobileBar">
-    <a href="#contact" class="btn btn-block js-book">Book a Free 20-Minute Consult</a>
-  </div>
-
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
