@@ -3,7 +3,7 @@ CAPITAL GRANTS WEBSITE: HOW TO USE AND EDIT
 Open the site
 Double-click index.html. The site opens in your web browser.
 
-The three files
+The three files (on GitHub they sit in the docs folder, which GitHub Pages publishes)
 index.html holds all the words on the site.
 styles.css holds the colors, fonts, and layout.
 script.js runs the quiz, the tabs, the testimonial slider, and the contact form.
