@@ -2,7 +2,7 @@
    Edit the quiz questions or contact email below. No other changes needed. */
 
 // ---- Settings you edit ----
-var CONTACT_EMAIL = "hello@yourdomain.com"; // PLACEHOLDER: your real email
+var CONTACT_EMAIL = "grantwriterga@gmail.com";
 
 var QUIZ_QUESTIONS = [
   "Do you have a clear, written mission statement?",
@@ -15,15 +15,15 @@ var QUIZ_QUESTIONS = [
 var QUIZ_RESULTS = {
   high: {
     headline: "You are ready to apply.",
-    advice: "You have the core documents funders ask for. Book a consult and we will build your funding plan."
+    advice: "You have the core documents funders ask for. Book a consult and I will build your funding plan."
   },
   mid: {
     headline: "You are close.",
-    advice: "A few gaps stand between you and a strong application. Our Readiness Review closes those gaps in two weeks."
+    advice: "A few gaps stand between you and a strong application. A readiness review closes those gaps."
   },
   low: {
     headline: "Start with the basics.",
-    advice: "Funders will ask for documents you do not have yet. We will help you prepare each one before you apply."
+    advice: "Funders will ask for documents you do not have yet. I will help you prepare each one before you apply."
   }
 };
 // ---- End of settings ----

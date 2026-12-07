@@ -20,11 +20,9 @@ When you finish, remove the highlights. Open index.html, find <body class="draft
 
 Placeholders to replace
 1. Business name: Capital Grants (logo, footer, page title)
-2. Stats: $12M+ raised, 300+ proposals, 150+ organizations. Change the number after data-target="..."
-3. Prices: $450, $2,500, $3,000 per month
-4. Testimonials: three sample quotes with City, State
-5. Contact: email, phone, and hours
-6. Contact email in script.js, line 5: CONTACT_EMAIL
+2. Stats: 300+ proposals and 150+ organizations. Change the number after data-target="..."
+3. Testimonials: three sample quotes with City, State
+4. Office hours in the contact section
 
 Change the colors
 Open styles.css. The first lines list each color, such as --navy: #14284b. Replace the code after the colon with a new color code.

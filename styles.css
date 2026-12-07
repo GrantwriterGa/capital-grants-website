@@ -119,7 +119,9 @@ h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
 /* Pricing */
 .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
 .price-card { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 2.5rem 2rem; display: flex; flex-direction: column; }
-.price-card.featured { border: 2px solid var(--gold); box-shadow: var(--shadow); transform: scale(1.03); }
+.price-card.featured { border: 2px solid var(--gold); box-shadow: var(--shadow); }
+.price-grid.single { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+.contact-list a { color: var(--gold); }
 .badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.9rem; border-radius: 999px; }
 .price { font-family: var(--heading); font-size: 2.6rem; color: var(--navy); display: inline-block; align-self: flex-start; }
 .price-note { color: var(--muted); margin-bottom: 1.5rem; }
