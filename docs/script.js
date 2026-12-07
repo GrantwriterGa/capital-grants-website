@@ -1,8 +1,11 @@
-/* Capital Grants website interactions.
-   Edit the quiz questions or contact email below. No other changes needed. */
+/* Capital Grants website interactions. */
 
 // ---- Settings you edit ----
 var CONTACT_EMAIL = "grantwriterga@gmail.com";
+
+// Paste your booking page link between the quotes, for example a Calendly link.
+// Leave the quotes empty and every consult button jumps to the contact form.
+var BOOKING_URL = "";
 
 var QUIZ_QUESTIONS = [
   "Do you have a clear, written mission statement?",
@@ -15,7 +18,7 @@ var QUIZ_QUESTIONS = [
 var QUIZ_RESULTS = {
   high: {
     headline: "You are ready to apply.",
-    advice: "You have the core documents funders ask for. Book a consult and I will build your funding plan."
+    advice: "You have the core documents funders ask for. Book a free consult and I will build your funding plan."
   },
   mid: {
     headline: "You are close.",
@@ -30,62 +33,32 @@ var QUIZ_RESULTS = {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Footer year
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Header shadow on scroll
-  var header = document.querySelector(".site-header");
-  window.addEventListener("scroll", function () {
-    header.classList.toggle("scrolled", window.scrollY > 10);
-  });
-
-  // Mobile menu
-  var toggle = document.querySelector(".menu-toggle");
-  var nav = document.querySelector(".main-nav");
-  toggle.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    toggle.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", open);
-  });
-  nav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      nav.classList.remove("open");
-      toggle.classList.remove("open");
+  // Consult buttons go to the booking page once BOOKING_URL is set
+  if (BOOKING_URL) {
+    document.querySelectorAll(".js-book").forEach(function (btn) {
+      btn.href = BOOKING_URL;
+      btn.target = "_blank";
+      btn.rel = "noopener";
     });
-  });
-
-  // Scroll reveal and counters
-  var counted = false;
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("visible");
-      if (entry.target.classList.contains("stat") && !counted) {
-        counted = true;
-        document.querySelectorAll(".stat-num").forEach(animateCount);
-      }
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
-
-  function animateCount(el) {
-    var target = parseInt(el.dataset.target, 10);
-    var prefix = el.dataset.prefix || "";
-    var suffix = el.dataset.suffix || "";
-    var start = null;
-    var duration = 1600;
-    function step(time) {
-      if (!start) start = time;
-      var progress = Math.min((time - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = prefix + Math.round(target * eased) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
   }
 
-  // Active nav link
+  // Phone sticky bar: show after the first screen, hide at the contact form
+  var bar = document.getElementById("mobileBar");
+  var hero = document.querySelector(".hero");
+  var contact = document.getElementById("contact");
+  function updateBar() {
+    var pastHero = window.scrollY > hero.offsetHeight - 80;
+    var rect = contact.getBoundingClientRect();
+    var atContact = rect.top < window.innerHeight && rect.bottom > 0;
+    bar.classList.toggle("show", pastHero && !atContact);
+  }
+  window.addEventListener("scroll", updateBar, { passive: true });
+  updateBar();
+
+  // Highlight the current section in the desktop menu
+  var nav = document.querySelector(".main-nav");
   var sections = document.querySelectorAll("main section[id]");
   window.addEventListener("scroll", function () {
     var pos = window.scrollY + 120;
@@ -94,23 +67,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!link) return;
       link.classList.toggle("current", pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight);
     });
-  });
+  }, { passive: true });
 
-  // Service tabs
-  document.querySelectorAll(".tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      document.querySelectorAll(".tab").forEach(function (t) {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
-      });
-      document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-      document.getElementById("panel-" + tab.dataset.tab).classList.add("active");
-    });
-  });
-
-  // Readiness quiz
+  // Readiness check
   var quiz = document.getElementById("quiz");
   var result = document.getElementById("quizResult");
   var qIndex = 0;
@@ -149,47 +108,12 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   showQuestion();
 
-  // Testimonial slider
-  var slides = document.querySelectorAll(".slide");
-  var dotsWrap = document.getElementById("sliderDots");
-  var current = 0;
-  var timer;
-
-  slides.forEach(function (_, i) {
-    var dot = document.createElement("button");
-    dot.setAttribute("aria-label", "Show testimonial " + (i + 1));
-    dot.addEventListener("click", function () { goTo(i); restart(); });
-    dotsWrap.appendChild(dot);
-  });
-
-  function goTo(i) {
-    slides[current].classList.remove("active");
-    dotsWrap.children[current].classList.remove("active");
-    current = (i + slides.length) % slides.length;
-    slides[current].classList.add("active");
-    dotsWrap.children[current].classList.add("active");
-  }
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(function () { goTo(current + 1); }, 7000);
-  }
-  document.getElementById("prevSlide").addEventListener("click", function () { goTo(current - 1); restart(); });
-  document.getElementById("nextSlide").addEventListener("click", function () { goTo(current + 1); restart(); });
-  goTo(0);
-  restart();
-
-  // Pricing buttons preselect the service in the form
-  document.querySelectorAll("[data-package]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelector('select[name="package"]').value = btn.dataset.package;
-    });
-  });
-
-  // Two-step intake form
+  // Two-step consult form
   var form = document.getElementById("intakeForm");
   var steps = form.querySelectorAll(".form-step");
   var labels = form.querySelectorAll(".form-step-label");
   var errorBox = document.getElementById("formError");
+  var emailPattern = /^\S+@\S+\.\S+$/;
 
   function showStep(n) {
     steps.forEach(function (s) { s.classList.toggle("active", s.dataset.step === String(n)); });
@@ -200,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function validStep1() {
     var ok = true;
     steps[0].querySelectorAll("[required]").forEach(function (field) {
-      var bad = !field.value.trim() || (field.type === "email" && !/^\S+@\S+\.\S+$/.test(field.value));
+      var bad = !field.value.trim() || (field.type === "email" && !emailPattern.test(field.value));
       field.classList.toggle("invalid", bad);
       if (bad) ok = false;
     });
@@ -221,16 +145,30 @@ document.addEventListener("DOMContentLoaded", function () {
       "Email: " + d.get("email") + "\n" +
       "Organization: " + d.get("org") + "\n" +
       "Type: " + d.get("type") + "\n" +
-      "Service: " + d.get("package") + "\n" +
       "Funding goal: " + d.get("goal") + "\n" +
       "Next deadline: " + (d.get("deadline") || "Not known") + "\n\n" +
       d.get("message");
-    var subject = "Consult request from " + d.get("org");
     window.location.href = "mailto:" + CONTACT_EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
+      "?subject=" + encodeURIComponent("Consult request from " + d.get("org")) +
       "&body=" + encodeURIComponent(body);
     steps.forEach(function (s) { s.classList.remove("active"); });
     form.querySelector(".form-steps").hidden = true;
     document.getElementById("formSuccess").hidden = false;
+  });
+
+  // Email signup (opens an email until a newsletter service is connected)
+  var signup = document.getElementById("signupForm");
+  signup.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("signupEmail").value.trim();
+    var msg = document.getElementById("signupMsg");
+    if (!emailPattern.test(email)) {
+      msg.textContent = "Please enter a valid email address.";
+      return;
+    }
+    window.location.href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent("Add me to the monthly grant tips") +
+      "&body=" + encodeURIComponent("Please add " + email + " to the monthly grant tips email.");
+    msg.textContent = "Thank you. Press send in your email program to finish.";
   });
 });
