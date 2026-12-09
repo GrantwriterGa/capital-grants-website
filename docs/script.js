@@ -1,7 +1,7 @@
 /* Capital Grants website interactions. */
 
 // ---- Settings you edit ----
-var CONTACT_EMAIL = "grantwriterga@gmail.com";
+var CONTACT_EMAIL = "dave@capitalgrants.net";
 
 // Paste your booking page link between the quotes, for example a Calendly link.
 // Leave the quotes empty and every consult button jumps to the contact form.
